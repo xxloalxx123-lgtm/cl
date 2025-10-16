@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plataforma Gremio - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #0066cc, #00bfff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      padding: 40px;
+      width: 350px;
+      text-align: center;
+    }
+
+    .logo {
+      width: 100px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 10px 0;
+      color: #333;
+    }
+
+    input {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #0066cc;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #004b99;
+    }
+
+    .link {
+      color: #0066cc;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 10px;
+      display: block;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="persona.png" alt="Logo Gremio" class="logo">
+    <h1>Bienvenido</h1>
+    <p>Plataforma colaborativa del gremio</p>
+
+    <!-- Login -->
+    <form id="loginForm">
+      <input type="text" placeholder="Usuario" required>
+      <input type="password" placeholder="Contraseña" required>
+      <a href="dashboard.html" class="btn">Ingresar</a>
+      <span class="link" onclick="mostrarRegistro()">¿No tienes cuenta? Regístrate</span>
+    </form>
+
+    <!-- Registro -->
+    <form id="registroForm" class="hidden">
+      <input type="text" placeholder="Nombre completo" required>
+      <input type="email" placeholder="Correo electrónico" required>
+      <input type="password" placeholder="Crea una contraseña" required>
+      <a href="dashboard.html" class="btn">Registrarse</a>
+      <span class="link" onclick="mostrarLogin()">¿Ya tienes cuenta? Inicia sesión</span>
+    </form>
+
+    <a href="suscripcion.html" class="link">Ver suscripción Premium</a>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const registroForm = document.getElementById('registroForm');
+
+    function mostrarRegistro() {
+      loginForm.classList.add('hidden');
+      registroForm.classList.remove('hidden');
+    }
+
+    function mostrarLogin() {
+      loginForm.classList.remove('hidden');
+      registroForm.classList.add('hidden');
+    }
+  </script>
+</body>
+</html>

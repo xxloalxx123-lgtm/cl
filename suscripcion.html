@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suscripción Premium - Gremio</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #0066cc, #00bfff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      padding: 40px;
+      width: 400px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+      font-size: 15px;
+    }
+
+    .price {
+      font-size: 22px;
+      color: #222;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #0066cc;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: background 0.3s;
+      margin: 10px;
+    }
+
+    .btn:hover {
+      background: #004b99;
+    }
+
+    .bank {
+      background: #28a745;
+    }
+
+    .bank:hover {
+      background: #1e7a36;
+    }
+
+    .back {
+      display: block;
+      margin-top: 15px;
+      color: #0066cc;
+      text-decoration: none;
+    }
+
+    .info-box {
+      margin-top: 20px;
+      text-align: left;
+      background: #f7f7f7;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .info-box strong {
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Suscripción Premium</h1>
+    <p>Accede al <strong>foro exclusivo</strong>, <strong>información prioritaria</strong> y contenido avanzado del gremio.</p>
+    <p class="price">$10.000 CLP / mes</p>
+
+    <!-- BOTÓN DE WEBPAY -->
+    <a href="https://webpay3g.transbank.cl/webpayserver/initTransaction" target="_blank" class="btn">
+      💳 Pagar con Webpay
+    </a>
+
+    <!-- BOTÓN DE TRANSFERENCIA -->
+    <a href="#transferencia" class="btn bank" onclick="mostrarTransferencia()">
+      🏦 Pagar por transferencia
+    </a>
+
+    <a href="index.html" class="back">⬅ Volver al inicio</a>
+
+    <!-- DATOS DE TRANSFERENCIA -->
+    <div id="transferencia" class="info-box" style="display:none;">
+      <h3>Datos para Transferencia Bancaria</h3>
+      <p><strong>Banco:</strong> Banco de Chile</p>
+      <p><strong>Cuenta corriente:</strong> 123456789</p>
+      <p><strong>Nombre:</strong> Plataforma Gremio</p>
+      <p><strong>RUT:</strong> 12.345.678-9</p>
+      <p><strong>Correo:</strong> pagos@gremio.cl</p>
+      <p><strong>Monto:</strong> $10.000 CLP</p>
+      <p><strong>Asunto:</strong> Suscripción Premium - [tu nombre]</p>
+      <p>Una vez realizada la transferencia, envía el comprobante al correo <strong>pagos@gremio.cl</strong> para activar tu cuenta Premium.</p>
+    </div>
+  </div>
+
+  <script>
+    function mostrarTransferencia() {
+      const box = document.getElementById('transferencia');
+      box.style.display = (box.style.display === 'none') ? 'block' : 'none';
+    }
+  </script>
+</body>
+</html>
+
